@@ -166,6 +166,52 @@ const sumario = `<section class="page">${top('Sumário')}<h2 class="big">O que t
   ['3', 'A história narrada', 'As 12 narrações'], ['4', 'Letras dos louvores', 'Os 4 louvores, na ordem'], ['5', 'Fichas de cada participante', 'O que cada um faz e fala, na ordem'], ['6', 'Som e materiais', 'Faixas para o som e materiais de cena']]
   .map(([n, t, d]) => `<div class="it"><div class="n">${n}</div><div><b>${t}</b><br><span>${d}</span></div></div>`).join('')}</div></section>`;
 
+// ---------- versão do elenco (preto e branco, sem indicações técnicas) ----------
+const ECSS = `
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto+Slab:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:11.5pt;line-height:1.45}
+.page{page-break-after:always}.page:last-child{page-break-after:auto}
+.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1.2px solid #111;padding-bottom:5px;margin-bottom:12px;font-family:Montserrat;font-size:8.5pt;color:#444;font-weight:600}
+.hdr img{height:30px;filter:grayscale(1)}
+.cv{height:255mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cv img{width:220px;filter:grayscale(1)}
+.cv .k{font-family:Montserrat;font-weight:800;letter-spacing:6px;margin-top:30px;font-size:11pt}
+.cv h1{font-family:'Roboto Slab';font-size:38pt;margin-top:8px;line-height:1.1}
+.cv p{font-family:Montserrat;margin-top:10px;font-size:11pt;color:#333}
+.cast{margin:24px auto 0;border-collapse:collapse;font-family:Montserrat;font-size:10pt;text-align:left}
+.cast td{padding:4px 14px;border-bottom:1px solid #bbb}.cast td:first-child{font-weight:800}
+.leg{font-family:Montserrat;font-size:8.5pt;color:#333;border:1px solid #999;border-radius:6px;padding:6px 10px;margin-bottom:10px}
+.blk{font-family:'Roboto Slab';font-size:15pt;font-weight:800;border-top:2px solid #111;border-bottom:2px solid #111;padding:5px 0;margin:16px 0 6px;text-align:center;letter-spacing:1px;page-break-after:avoid}
+.sub{font-family:Montserrat;font-weight:800;font-size:11pt;margin:14px 0 4px;page-break-after:avoid;text-transform:uppercase;letter-spacing:1px}
+.ac{font-style:italic;color:#333;margin:5px 0 5px 0;padding-left:10px;border-left:2px solid #999;font-size:10.5pt;page-break-inside:avoid}
+.nar{margin:6px 0;padding:6px 10px;background:#f1f1f1;border-radius:4px;page-break-inside:avoid}
+.nar b{font-family:Montserrat;font-size:8.5pt;letter-spacing:1px;display:block;margin-bottom:2px}
+.nar p{font-style:italic}
+.pa{font-family:Montserrat;font-size:8pt;font-weight:700;color:#555}
+.fl{margin:7px 0;page-break-inside:avoid;display:grid;grid-template-columns:150px 1fr;gap:10px}
+.fl .c{font-family:Montserrat;font-weight:800;font-size:10pt;text-align:right;line-height:1.25}
+.fl .c small{display:block;font-weight:600;font-size:8pt;color:#555}
+.fl .t{font-size:12pt}.fl .d{font-style:italic;color:#444;font-size:10pt}
+.mu{margin:8px 0;padding:6px 10px;border:1.5px solid #111;border-radius:6px;page-break-inside:avoid;font-size:10.5pt}
+.mu b{font-family:Montserrat;font-size:10pt;letter-spacing:1px}
+`;
+let ebody = '';
+for (const e of EV) {
+  if (e.h) { ebody += `<div class="blk">${esc(e.h)}</div>`; continue; }
+  if (e.s) { ebody += `<div class="sub">${esc(e.s)}. ${esc(e.t)}</div>`; continue; }
+  if (e.n) ebody += `<div class="nar"><b>🔊 NARRAÇÃO ${String(e.n).padStart(2, '0')}</b>${NAR[e.n].map(l => `<p>${esc(l).replace(/\[(pausa[^\]]*)\]/g, '<span class="pa">[$1]</span>')}</p>`).join('')}</div>`;
+  else if (e.a) ebody += `<div class="ac">${esc(e.a)}</div>`;
+  else if (e.f) ebody += `<div class="fl"><div class="c">${esc(e.c.replace(/ \(.*\)$/, ''))}<small>${e.f.map(pname).join(', ')}</small></div><div>${e.d ? `<div class="d">(${esc(e.d)})</div>` : ''}<div class="t">${esc(e.t)}</div></div></div>`;
+  else if (e.m) ebody += `<div class="mu"><b>♪ LOUVOR: ${esc(e.m)}</b><br>${esc(e.q)}</div>`;
+}
+const elencoHTML = `<section class="page"><div class="cv"><img src="${LOGO}"><div class="k">CANTATA DE NATAL</div><h1>Do Princípio<br>à Manjedoura</h1><p>A peça completa · texto do elenco</p>
+<table class="cast">${ORDER.map(id => `<tr><td>${pname(id)}</td><td>${esc(role(id))}</td></tr>`).join('')}</table>
+<p style="margin-top:22px">Domingo, 20 de dezembro · 18h · Igreja Batista em Jardim São Bernardino</p></div></section>
+<section class="page"><div class="hdr"><img src="${LOGO}"><span>CANTATA DE NATAL · Do Princípio à Manjedoura · texto do elenco</span></div>
+<div class="leg">Como ler: <b>NOME DO PERSONAGEM</b> (com o nome de quem faz embaixo) e a fala ao lado · <i>texto em itálico com barra</i> = o que acontece em cena · fundo cinza = narração gravada · caixa = louvor (cantado pela equipe de louvor, pelas crianças ou pela igreja). <b>Dica:</b> marque as suas falas com marca-texto.</div>
+${ebody}</section>`;
+
 const DOCS = {
   'Cantata-de-Natal-peca-e-historia.pdf': cover('A peça completa e a história narrada') + divider('1', 'A peça completa', 'A história do começo ao fim, com a cena de cada pessoa, as falas e as indicações de som e luz.') + peca('A peça completa') + divider('2', 'A história narrada', 'As 12 narrações gravadas, na ordem, com o momento em que cada uma toca.') + narr('A história narrada'),
   'Roteiro-completo-do-diretor.pdf': cover('Roteiro completo do diretor') + estrutura('Roteiro do diretor') + mapa('Roteiro do diretor') + peca('Roteiro do diretor') + somMat('Roteiro do diretor'),
@@ -176,12 +222,13 @@ const DOCS = {
 const footer = '<div style="font-size:8px;color:#888;width:100%;text-align:center;font-family:Arial">Cantata de Natal · Igreja Batista em Jardim São Bernardino · página <span class="pageNumber"></span> de <span class="totalPages"></span></div>';
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
-  const render = async (html, out) => {
-    const f = path.join(TMP, 'doc.html'); fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${html}</body></html>`);
+  const render = async (html, out, css = CSS) => {
+    const f = path.join(TMP, 'doc.html'); fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`);
     await p.goto('file://' + f); await p.waitForTimeout(1200);
     await p.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' }, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer });
   };
   for (const [name, html] of Object.entries(DOCS)) { await render(html, path.join(OUT, name)); console.log('ok', name); }
+  await render(elencoHTML, path.join(OUT, 'Peca-completa-para-o-elenco.pdf'), ECSS); console.log('ok elenco');
   // fichas individuais
   const FD = path.join(OUT, 'fichas'); fs.mkdirSync(FD, { recursive: true });
   for (const [n, html, i] of fichaList) { if (n === 'Criancas' && i > 1) continue; await render(html, path.join(FD, `Ficha-${n}.pdf`)); }
