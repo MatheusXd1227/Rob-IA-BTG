@@ -62,18 +62,20 @@ As trocas acontecem **durante as músicas** (quem não canta aquele trecho troca
 | Pessoa | Bloco 1 | Blocos 2 a 4 | Falas |
 |--------|---------|--------------|-------|
 | **Naldo** | Adão (1a) → **José** (1c a 1e) | José | 7 |
-| **Rute** | Eva (1a) → Moradora de Belém (1d) | Coral (Bloco 2) e moradora | 3 |
-| **Lúcia** | Tecido azul (1a) → **Maria** no anúncio e no sonho de José (1b, 1c) | Coral (Bloco 2) e moradora | 3 |
-| **Chris** | **Maria grávida** (1d) e no nascimento (1e) | Maria | 3 |
-| **Douglas** | Tecido verde (1a) → Gabriel (1b) → Anjo do Senhor (1c) | Anjo do Senhor | 6 |
-| **Walcyr** | Tecido azul (1a) → Viajante 1 (1d) | Pastor 1 | 7 |
-| **Haroldo** | Tecido verde (1a) → Hospedeiro (1d, o único) | Pastor 2 | 3 |
-| **Toninho** (a confirmar) | Tecido amarelo (1a) → Viajante 2 (1d) | Pastor 3 | 4 |
+| **Rute** | Eva (1a) → Moradora de Belém (1d) | Moradora (Bloco 3) | 3 |
+| **Lúcia** | **Maria** no anúncio e no sonho de José (1b, 1c) → volta como **Maria** no nascimento (1e) | Maria | 5 |
+| **Chris** | **Maria grávida**, só na viagem a Belém (1d) | — | 1 |
+| **Douglas** | Gabriel (1b) → Anjo do Senhor (1c) | Anjo do Senhor | 6 |
+| **Walcyr** | Viajante 1 (1d) | Pastor 1 | 7 |
+| **Haroldo** | Hospedeiro (1d) | Pastor 2 | 3 |
+| **Toninho** (a confirmar) | Viajante 2 (1d) | Pastor 3 | 4 |
 | **5 crianças** | Anjos na manjedoura (1e) | Anjos | 1 (juntas) |
 
-**Anjos:** o único anjo adulto é o Douglas (Gabriel / Anjo do Senhor). Rute e Lúcia cantam Gênesis como coral, na lateral, e no Bloco 3 entram como moradoras de Belém que vêm ver o menino (Lucas 2.18).
+**Anjos:** o único anjo adulto é o Douglas (Gabriel / Anjo do Senhor). No Bloco 3, a Rute entra como moradora de Belém que vem ver o menino (Lucas 2.18).
 
-**Troca das duas Marias:** no fim da parte 1c, Lúcia (Maria) e José saem juntos de mãos dadas pela lateral. Na coxia, José (Naldo) encontra Chris, já de manto azul, e os dois entram para a viagem a Belém (1d). A Chris está grávida de verdade, então não usa barriga falsa. A narração ("Foram dias de caminhada") cobre a passagem de tempo. Precisa de **2 mantos azuis**.
+**Duas Marias:** a Lúcia é Maria no anúncio e no sonho de José; a Chris (grávida de verdade, sem barriga falsa) é Maria grávida só na viagem a Belém; no blackout antes do nascimento, a Chris sai e a Lúcia volta como Maria, já com o bebê, até o fim. Precisa de **2 mantos azuis**.
+
+**Criação sem tecidos:** ninguém mais movimenta panos na cena da Criação; só a luz subindo, a narração e Adão e Eva.
 
 **Adão vira José:** o Naldo sai no blackout depois da Criação e coloca o manto marrom e o pano de cabeça por cima da túnica bege (cerca de 2 a 3 minutos livres, com ajuda da Hilda). Na cena "não há lugar", há um hospedeiro só (Haroldo).
 

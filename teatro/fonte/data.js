@@ -1,0 +1,187 @@
+// Fonte única da peça "Do Princípio à Manjedoura": elenco, narração e sequência de cenas.
+// Para gerar os PDFs: NODE_PATH=<node_modules com playwright> node build.js
+const NAR = {
+  1: ['Toda história tem um começo.', 'Mas a história que vamos contar hoje não começa numa estrebaria em Belém.', 'Ela começa muito antes… [pausa]', 'Ela começa no princípio.'],
+  2: ['No princípio, Deus criou os céus e a terra.', 'Ele disse: "Haja luz". E houve luz. [pausa]', 'Separou as águas, fez surgir a terra seca, encheu o mundo de plantas, de flores e de vida.', 'E, por último, formou o homem e a mulher, à sua própria imagem.', 'Deus olhou para tudo o que tinha feito… e viu que era muito bom.'],
+  3: ['Mas a serpente sussurrou uma mentira: "Vocês serão como Deus".', 'E o homem e a mulher escolheram o próprio caminho. [pausa]', 'O pecado entrou no mundo… e, com ele, a dor, a morte e a separação de Deus.'],
+  4: ['Mas, mesmo ali, no dia mais triste da história, Deus não desistiu de nós.', 'Ele fez uma promessa: da descendência da mulher viria Alguém que esmagaria a cabeça da serpente. [pausa]', 'Viria um Redentor.'],
+  5: ['Passaram-se gerações. Reis subiram e caíram.', 'Mas os profetas mantinham a promessa viva.', 'Isaías anunciou: "Eis que a virgem conceberá e dará à luz um filho, e o chamará Emanuel: Deus conosco".', 'Miqueias apontou o lugar: "E tu, Belém… de ti sairá aquele que governará o meu povo". [pausa]', 'Até que, numa pequena cidade chamada Nazaré, Deus enviou o anjo Gabriel…'],
+  6: ['José, o noivo de Maria, era um homem justo.', 'Quando soube que ela estava grávida, não entendeu. E pensou em deixá-la em segredo.', 'Mas, naquela noite, um anjo do Senhor lhe apareceu em sonho.'],
+  7: ['Naqueles dias, o imperador César Augusto mandou que todos fossem registrados, cada um na sua própria cidade.', 'José era da família de Davi. Por isso, precisou ir de Nazaré até Belém, junto com Maria, que já estava para dar à luz. [pausa]', 'Foram dias de caminhada.'],
+  8: ['Não havia lugar para eles na hospedaria. [pausa]', 'O Rei dos reis não encontrou um palácio, nem um berço de ouro.', 'Encontrou uma manjedoura.'],
+  9: ['E foi ali, numa noite comum, numa cidade pequena, que aconteceu o maior milagre da história.', 'Maria deu à luz o seu primeiro filho. Envolveu-o em panos e o deitou numa manjedoura. [pausa]', 'A promessa feita lá no Éden… estava ali.', 'O Verbo se fez carne e habitou entre nós. [pausa]', 'Deus estava ali… dormindo numa manjedoura.'],
+  10: ['Naquela mesma noite, nos campos perto de Belém, havia pastores cuidando dos seus rebanhos.', 'Gente simples, que trabalhava enquanto a cidade dormia.', 'Gente que ninguém notava. [pausa]', 'Mas foi para eles que Deus mandou contar a notícia primeiro.'],
+  11: ['Os pastores contaram tudo o que o anjo tinha dito sobre aquele menino.', 'E Maria guardava todas essas coisas, meditando no seu coração. [pausa]', 'Depois, os pastores voltaram para os campos, glorificando e louvando a Deus por tudo o que tinham ouvido e visto.'],
+  12: ['A história que começou no princípio não terminou em Belém.', 'Aquele menino cresceu. Curou, ensinou, perdoou, amou…', 'E foi até a cruz, para pagar o preço do nosso pecado.', 'E, ao terceiro dia, ressuscitou. [pausa]', 'A promessa feita no Éden se cumpriu por completo. [pausa longa]', 'Naquela noite, em Belém, não havia lugar para Ele.', 'E hoje? [pausa]', 'Há lugar para Ele no seu coração? [pausa]', 'Alerta, ó terra! Nasceu o Redentor!'],
+};
+
+const CANTA = 'Não canta durante a peça (a equipe de louvor canta). No final, canta Nasceu o Redentor com toda a igreja.';
+const PEOPLE = {
+  Naldo: { title: 'Naldo · Adão / José', figurino: 'Adão: túnica bege. José: manto marrom por cima da túnica + pano marrom na cabeça (troca no blackout depois da Criação, com ajuda da Hilda).',
+    canta: CANTA, parts: { '1a': 'Adão', '1c': 'José', '1d': 'José', '1e': 'José', B2: 'José', B3: 'José', B4: 'José' } },
+  Rute: { title: 'Rute · Eva / Moradora de Belém', figurino: 'Túnica branca. A partir da parte 1d: pano marrom na cabeça + cesto (moradora), até o fim.',
+    canta: CANTA, parts: { '1a': 'Eva', '1d': 'Moradora', B3: 'Moradora', B4: 'Moradora' } },
+  'Lúcia': { title: 'Lúcia · Maria', figurino: 'Túnica branca + manto azul. Faz Maria no anúncio e no sonho de José, sai durante a viagem a Belém (a Chris faz Maria grávida) e volta como Maria no nascimento, até o fim.',
+    canta: CANTA, parts: { '1b': 'Maria', '1c': 'Maria', '1e': 'Maria', B2: 'Maria', B3: 'Maria', B4: 'Maria' } },
+  Chris: { title: 'Chris · Maria grávida', figurino: 'Túnica branca + manto azul (o segundo manto). Sem barriga falsa: a Chris já está grávida.',
+    canta: CANTA, parts: { '1d': 'Maria grávida' } },
+  Douglas: { title: 'Douglas · Gabriel / Anjo do Senhor', figurino: 'Túnica branca + faixa ou capa dourada.',
+    canta: CANTA, parts: { '1b': 'Gabriel', '1c': 'Anjo do Senhor', B2: 'Anjo do Senhor', B3: 'Anjo', B4: 'Anjo' } },
+  Walcyr: { title: 'Walcyr · Viajante / Pastor 1', figurino: 'Túnica bege. Parte 1d: trouxa (viajante). A partir do Bloco 2: pano listrado no ombro + cajado.',
+    canta: CANTA, parts: { '1d': 'Viajante 1', B2: 'Pastor 1', B3: 'Pastor 1', B4: 'Pastor 1' } },
+  Haroldo: { title: 'Haroldo · Hospedeiro / Pastor 2', figurino: 'Túnica bege. Parte 1d: avental (hospedeiro). A partir do Bloco 2: pano listrado no ombro + cajado.',
+    canta: CANTA, parts: { '1d': 'Hospedeiro', B2: 'Pastor 2', B3: 'Pastor 2', B4: 'Pastor 2' } },
+  Toninho: { title: 'Toninho · Viajante / Pastor 3', figurino: 'Túnica bege. Parte 1d: cesto (viajante). A partir do Bloco 2: pano listrado no ombro + cajado.',
+    canta: CANTA, parts: { '1d': 'Viajante 2', B2: 'Pastor 3', B3: 'Pastor 3', B4: 'Pastor 3' } },
+  C: { title: 'Criança: Anjo', kids: true, figurino: 'Roupa toda branca + auréola dourada (e asas, se tiver).',
+    canta: 'Noite de Paz / Jesus, Te Amamos (com a equipe de louvor) e Nasceu o Redentor (com toda a igreja)', parts: { '1e': 'Anjo', B2: 'Anjo', B3: 'Anjo', B4: 'Anjo' } },
+};
+const ORDER = ['Naldo', 'Rute', 'Lúcia', 'Chris', 'Douglas', 'Walcyr', 'Haroldo', 'Toninho', 'C'];
+const PARTS = [['1a', 'No princípio'], ['1b', 'Anúncio a Maria'], ['1c', 'Sonho de José'], ['1d', 'Não há lugar'], ['1e', 'Nascimento'], ['B2', 'Pastores no campo'], ['B3', 'Em Belém'], ['B4', 'Final']];
+const ALL = [...ORDER];
+const AD = ORDER.filter(x => x !== 'C');
+const PAST = ['Walcyr', 'Haroldo', 'Toninho'];
+
+const EV = [
+  { h: 'ABERTURA' },
+  { a: 'Igreja em silêncio, palco escuro. Posições iniciais: Naldo (Adão) e Rute (Eva) na lateral do fundo; Lúcia e Douglas na coxia, se preparando para o anúncio; Chris na coxia, já de Maria grávida; Walcyr, Haroldo e Toninho na coxia; as crianças com o cuidador, atrás do fundo preto.', who: ALL, tech: 'Luz: blackout.' },
+  { n: 1, tech: 'Som: Narração 01.' },
+
+  { h: 'BLOCO 1 · A PROMESSA E O NASCIMENTO' },
+  { s: '1a', t: 'No princípio' },
+  { a: 'A luz sobe devagar sobre o palco vazio, do azul para o branco, como o amanhecer da Criação. Adão (Naldo) e Eva (Rute) entram pelo fundo, devagar, olhando tudo ao redor, maravilhados.', who: ['Naldo', 'Rute'], tech: 'Luz: sobe devagar, do azul para o branco.' },
+  { n: 2, tech: 'Som: Narração 02.' },
+  { f: ['Naldo'], c: 'ADÃO', d: 'maravilhado, abrindo os braços', t: 'Eva, olha isso! Tudo foi feito pelas mãos do Criador.' },
+  { f: ['Rute'], c: 'EVA', d: 'sorrindo, olhando em volta', t: 'E Ele fez tudo isso… para nós.' },
+  { n: 3, tech: 'Som: Narração 03.' },
+  { a: 'Eva pega a maçã, olha para Adão e oferece. Ele aceita. A luz cai. Adão e Eva cobrem o rosto.', who: ['Naldo', 'Rute'], tech: 'Luz: cai pela metade.' },
+  { f: ['Naldo'], c: 'ADÃO', d: 'envergonhado, quase sussurrando', t: 'O que foi que nós fizemos?' },
+  { n: 4, tech: 'Som: Narração 04.' },
+  { a: 'Adão e Eva levantam o rosto devagar e olham para cima.', who: ['Naldo', 'Rute'] },
+  { f: ['Rute'], c: 'EVA', d: 'com esperança, olhando para cima', t: 'Um Redentor… Ele vai vir.' },
+  { a: 'Blackout rápido para a troca. Naldo e Rute saem pela lateral. Naldo se troca para José (manto marrom + pano na cabeça); Rute coloca o pano na cabeça e pega o cesto (moradora). Lúcia coloca o manto azul e pega a vassoura (Maria). Haroldo coloca o avental (hospedeiro). Walcyr e Toninho pegam trouxa e cesto (viajantes). Douglas coloca a faixa dourada.', who: AD.filter(x => x !== 'Chris'), tech: 'Luz: blackout. Contrarregra (Braga) recolhe a maçã. Contrarregra (Hilda) ajuda o Naldo a virar José.' },
+
+  { s: '1b', t: 'O anúncio a Maria' },
+  { n: 5, tech: 'Som: Narração 05.' },
+  { a: 'Luz suave no centro. Maria (Lúcia) varre a casa, cantarolando baixinho. Gabriel (Douglas) entra por trás dela.', who: ['Lúcia', 'Douglas'], tech: 'Luz: suave, no centro.' },
+  { f: ['Douglas'], c: 'GABRIEL', t: 'Alegra-te, Maria! O Senhor está contigo.' },
+  { f: ['Lúcia'], c: 'MARIA', d: 'assusta-se, larga a vassoura e recua', t: 'Quem é você? O que isso quer dizer?' },
+  { f: ['Douglas'], c: 'GABRIEL', d: 'com calma, mão estendida', t: 'Não tenha medo, Maria. Deus se agradou de você. Você vai ter um filho, e vai chamá-lo de Jesus. Ele será chamado Filho do Altíssimo, e o seu reino não terá fim.' },
+  { f: ['Lúcia'], c: 'MARIA', t: 'Mas como isso vai acontecer? Eu ainda não sou casada.' },
+  { f: ['Douglas'], c: 'GABRIEL', t: 'O Espírito Santo virá sobre você. Para Deus, nada é impossível.' },
+  { f: ['Lúcia'], c: 'MARIA', d: 'ajoelha devagar e abre as mãos', t: 'Aqui está a serva do Senhor. Que aconteça comigo conforme a tua palavra.' },
+
+  { s: '1c', t: 'O sonho de José' },
+  { a: 'Gabriel sai. Maria fica ajoelhada. Do outro lado, José (Naldo) entra, vê Maria de longe, balança a cabeça, preocupado, e se deita num canto, de lado, como quem dorme.', who: ['Douglas', 'Lúcia', 'Naldo'] },
+  { n: 6, tech: 'Som: Narração 06.' },
+  { a: 'Douglas volta, agora como Anjo do Senhor, e para ao lado de José, que continua deitado.', who: ['Douglas'] },
+  { f: ['Douglas'], c: 'ANJO DO SENHOR', t: 'José, filho de Davi, não tenha medo de receber Maria como sua esposa. O que nela foi gerado vem do Espírito Santo.' },
+  { a: 'O anjo sai. José acorda, se levanta, vai até Maria e estende a mão para ela.', who: ['Douglas', 'Naldo'] },
+  { f: ['Naldo'], c: 'JOSÉ', t: 'Maria… eu acredito. Vamos juntos.' },
+  { a: 'Maria (Lúcia) segura a mão de José, se levanta, e os dois saem juntos pela lateral. Na coxia, José encontra a Chris (Maria grávida). A Lúcia fica na coxia, pronta para voltar como Maria no nascimento.', who: ['Lúcia', 'Naldo', 'Chris'] },
+
+  { s: '1d', t: 'Não há lugar' },
+  { n: 7, tech: 'Som: Narração 07.' },
+  { a: 'José e Maria grávida (Chris) entram e atravessam o palco devagar (ou o corredor da igreja). Maria, cansada, se apoia em José. Os viajantes (Walcyr e Toninho), com trouxa e cesto, cruzam com eles: a cidade está cheia. Haroldo, o hospedeiro, fica numa "porta".', who: ['Chris', 'Naldo', 'Walcyr', 'Toninho', 'Haroldo'], tech: 'Luz: geral.' },
+  { f: ['Walcyr'], c: 'VIAJANTE 1', d: 'passando apressado, com uma trouxa', t: 'Com licença! Belém nunca esteve tão cheia!' },
+  { f: ['Toninho'], c: 'VIAJANTE 2', d: 'para José, com pressa', t: 'Por causa do recenseamento, não sobrou um quarto na cidade!' },
+  { a: 'Os viajantes saem pela lateral. José bate na "porta" do hospedeiro (Haroldo).', who: ['Walcyr', 'Toninho', 'Naldo', 'Haroldo'] },
+  { f: ['Naldo'], c: 'JOSÉ', t: 'Por favor, a minha esposa vai dar à luz. Vocês têm um quarto?' },
+  { f: ['Haroldo'], c: 'HOSPEDEIRO', d: 'sem paciência', t: 'Não há lugar! Está tudo cheio por causa do recenseamento!' },
+  { a: 'José insiste, com Maria ao lado, já sem forças.', who: ['Naldo', 'Chris'] },
+  { f: ['Naldo'], c: 'JOSÉ', t: 'Por favor, qualquer canto serve…' },
+  { f: ['Haroldo'], c: 'HOSPEDEIRO', d: 'balançando a cabeça, agora com pena', t: 'Sinto muito, amigo. Não sobrou nada.' },
+  { f: ['Chris'], c: 'MARIA', d: 'segurando a barriga, sem forças', t: 'José… está chegando a hora.' },
+  { f: ['Rute'], c: 'MORADORA DE BELÉM', d: 'que estava passando, se aproxima', t: 'Esperem! Lá atrás tem um lugar onde ficam os animais. É simples… mas é quentinho.' },
+  { f: ['Naldo'], c: 'JOSÉ', t: 'Muito obrigado. Deus te abençoe.' },
+  { a: 'José e Maria (Chris) seguem até a manjedoura. Rute e Haroldo saem pela lateral.', who: ['Chris', 'Naldo', 'Rute', 'Haroldo'] },
+  { n: 8, tech: 'Som: Narração 08.' },
+
+  { s: '1e', t: 'O nascimento' },
+  { a: 'Blackout. Três segundos de silêncio total. No escuro, a Chris sai pela lateral e a Lúcia entra no lugar dela como Maria, já com o bebê (boneco) no colo. As crianças se posicionam atrás da manjedoura. Acende uma luz quente só na manjedoura: Maria (Lúcia) com o bebê, José ajoelhado ao lado.', who: ['Chris', 'Lúcia', 'Naldo', 'C'], tech: 'Luz: blackout, 3 s de silêncio, depois foco quente só na manjedoura. Contrarregra (Braga): entrega o bebê à Lúcia na coxia. Contrarregra (Hilda): ajuda na troca das Marias.' },
+  { n: 9, tech: 'Som: Narração 09.' },
+  { f: ['Lúcia'], c: 'MARIA', d: 'olhando o bebê, baixinho, emocionada', t: 'Jesus…' },
+  { f: ['Naldo'], c: 'JOSÉ', d: 'colocando a mão no ombro de Maria', t: 'Emanuel. Deus conosco.' },
+  { a: 'Maria deita o bebê na manjedoura. A luz se abre aos poucos e revela as crianças vestidas de anjo em volta.', who: ['Lúcia', 'C'], tech: 'Luz: abre aos poucos sobre as crianças.' },
+  { m: 'NOITE DE PAZ / JESUS, TE AMAMOS', who: ['C'], q: 'Crianças + equipe de louvor. As crianças cantam em volta da manjedoura; a equipe de louvor sustenta as vozes.',
+    notes: ['"Noite de paz": as crianças cantam olhando para a manjedoura.', '"Glória a Deus! Cantam anjos lá nos céus": as crianças levantam os braços.', '"Jesus, Te amamos": as crianças se viram para a manjedoura e põem a mão no coração.', 'Se a primeira parte for difícil, a equipe de louvor canta "Noite de paz" e as crianças entram em "Jesus, Te amamos".'], tech: 'Som: Noite de Paz / Jesus, Te Amamos.' },
+  { a: 'Durante a música: Maria (Lúcia) e José (Naldo) ficam parados, como num quadro. Walcyr, Haroldo e Toninho se trocam para pastores (pano listrado + cajado) e se sentam em volta da fogueira, do outro lado do palco. Rute, ainda de moradora, espera na lateral para o Bloco 3.', who: ['Lúcia', 'Naldo', ...PAST, 'Rute'], tech: 'Contrarregra (Braga): liga a fogueira (lanterna). Contrarregra (Hilda): ajuda nas trocas.' },
+
+  { h: 'BLOCO 2 · O ANÚNCIO AOS PASTORES' },
+  { a: 'A luz da manjedoura baixa: Maria, José e as crianças ficam na penumbra. Luz baixa sobre os pastores em volta da fogueira.', who: ['Lúcia', 'Naldo', 'C', ...PAST], tech: 'Luz: baixa na manjedoura; luz baixa nos pastores.' },
+  { n: 10, tech: 'Som: Narração 10.' },
+  { f: ['Walcyr'], c: 'PASTOR 1', d: 'esfregando as mãos perto do fogo', t: 'Que noite fria…' },
+  { f: ['Haroldo'], c: 'PASTOR 2', d: 'olhando em volta', t: 'Pelo menos as ovelhas estão calmas hoje.' },
+  { f: ['Toninho'], c: 'PASTOR 3', d: 'olhando para o céu', t: 'Meu avô dizia que o Messias ia chegar a qualquer momento. Será que a gente vai ver isso?' },
+  { f: ['Walcyr'], c: 'PASTOR 1', d: 'rindo, desanimado', t: 'O Messias? Para gente como nós? Ninguém nem olha pra gente…' },
+  { a: 'DE REPENTE, luz total! O Anjo do Senhor (Douglas) aparece. Os pastores caem de joelhos, protegendo os olhos.', who: ['Douglas', ...PAST], tech: 'Luz: TOTAL, de uma vez.' },
+  { f: PAST, c: 'OS TRÊS PASTORES', d: 'juntos, assustados', t: 'Ahh!' },
+  { f: ['Douglas'], c: 'ANJO DO SENHOR', d: 'de braços abertos', t: 'Não tenham medo!' },
+  { m: 'GÊNESIS', who: ['Douglas', ...PAST, 'Lúcia', 'Naldo', 'C'], q: 'Equipe de louvor canta. Em cena: o anjo (Douglas) de braços abertos; os pastores reagem.',
+    notes: ['A música é a própria mensagem do anjo: "Trago boas notícias… vos nasceu o Salvador".', 'Douglas fica de braços abertos, sob a luz, durante toda a música.', 'Os pastores, de joelhos, vão levantando o rosto; no refrão "Paz na Terra entre os homens", ficam de pé, maravilhados.', 'No refrão, a luz acende sobre as crianças, que levantam os braços. Maria e José ficam parados na manjedoura.'], tech: 'Som: Gênesis (equipe de louvor). Luz: acende nas crianças no 1º refrão.' },
+  { a: 'Fim da música. Os pastores ficam de pé, olhando uns para os outros, maravilhados.', who: PAST },
+  { f: ['Douglas'], c: 'ANJO DO SENHOR', t: 'E este será o sinal: vocês vão encontrar um bebê envolto em panos, deitado numa manjedoura.' },
+  { f: ['Douglas', 'C'], c: 'ANJO E CRIANÇAS-ANJO (Douglas e as crianças)', d: 'todos juntos, bem alto', t: 'Glória a Deus nas alturas, e paz na terra!' },
+  { f: ['Toninho'], c: 'PASTOR 3', d: 'emocionado', t: 'Vocês ouviram? Ele veio… Ele veio pra nós!' },
+  { f: ['Walcyr'], c: 'PASTOR 1', t: 'Vamos até Belém ver o que o Senhor nos revelou!' },
+
+  { h: 'BLOCO 3 · OS PASTORES EM BELÉM' },
+  { a: 'Os pastores atravessam o palco (ou o corredor) depressa até a manjedoura e se ajoelham diante do bebê. O anjo (Douglas) fica atrás, de pé. Rute, como moradora de Belém, chega curiosa e fica olhando de perto (Lucas 2.18).', who: [...PAST, 'Douglas', 'Rute'], tech: 'Luz: volta na manjedoura.' },
+  { f: ['Walcyr'], c: 'PASTOR 1', d: 'para Maria, com a voz embargada', t: 'Um anjo nos disse… que este menino é o Salvador.' },
+  { f: ['Lúcia'], c: 'MARIA', d: 'sorri e olha para o bebê', t: 'Ele é. A promessa se cumpriu.' },
+  { n: 11, tech: 'Som: Narração 11.' },
+  { m: 'MEDLEY NATAL', who: [...PAST, 'Douglas', 'Rute', 'Lúcia', 'Naldo', 'C'], q: 'Equipe de louvor canta. Em cena: os pastores voltam louvando a Deus; as crianças cantam junto o "Glória a Deus nas alturas".',
+    notes: ['"Surgem anjos proclamando… vão-se alegres os pastores": os pastores se levantam da manjedoura e saem pelo corredor da igreja, alegres, louvando (Lucas 2.20).', '"Glória a Deus nas alturas": as crianças levantam os braços e cantam junto.', '"Reina em mim" e "Grandioso és Tu": os pastores voltam pelo corredor e se ajoelham de novo diante da manjedoura; Rute e Douglas ficam de pé, olhando para o menino.', 'Maria e José ficam na manjedoura o tempo todo.'], tech: 'Som: Medley Natal (equipe de louvor). Luz: geral, com o corredor iluminado.' },
+
+  { h: 'BLOCO 4 · DA MANJEDOURA À CRUZ' },
+  { a: 'Fim do Medley. Todo o elenco em cena e as crianças formam um semicírculo em volta da manjedoura. Luz baixa.', who: ALL.filter(x => x !== 'Chris'), tech: 'Luz: baixa.' },
+  { n: 12, tech: 'Som: Narração 12.' },
+  { m: 'NASCEU O REDENTOR', who: ALL.filter(x => x !== 'Chris'), q: 'Toda a igreja, conduzida pela equipe de louvor. O elenco e as crianças cantam juntos, em volta da manjedoura.', notes: ['Luz total. Elenco e crianças cantam de frente para a igreja.', 'Se houver telão, a letra é projetada.'], tech: 'Som: Nasceu o Redentor (equipe de louvor). Luz: total. Telão: letra.' },
+  { f: ['Walcyr'], c: 'PASTOR 1', d: 'no instrumental antes da 2ª estrofe, abrindo os braços para a igreja', t: 'Igreja, fique de pé e cante com a gente!', cue: 'Instrumental antes da 2ª estrofe de Nasceu o Redentor' },
+  { a: 'A música termina. Todos ficam congelados por 3 segundos. Blackout. As luzes acendem e todo o elenco agradece (a Chris entra para agradecer junto).', who: ALL, tech: 'Luz: blackout, depois acende tudo.' },
+];
+
+const CREW = [
+  ['Equipe de louvor', 'equipe da igreja', 'Canta Gênesis e o Medley, sustenta as crianças em Noite de Paz e conduz a igreja em Nasceu o Redentor.'],
+  ['Direção / autor da peça', 'a definir', 'Conduz os ensaios, dá o sinal de início e acompanha tudo pelo roteiro completo.'],
+  ['Som', 'Luana', 'Toca as 12 narrações e as 4 músicas na ordem certa, com a lista de faixas impressa.'],
+  ['Decoração / cenário', 'Andreia', 'Fundo preto, estrela de pisca-pisca, manjedoura, "porta" da hospedaria e decoração do palco.'],
+  ['Contrarregra 1', 'Braga', 'Objetos de cena: maçã, bebê (entrega à Lúcia na troca das Marias), fogueira (lanterna).'],
+  ['Contrarregra 2', 'Hilda', 'Trocas de figurino na lateral: manto e pano de José, troca das Marias, aventais, cestos, panos listrados, cajados, faixa dourada.'],
+  ['Luz', 'a definir', 'Blackouts, foco na manjedoura e luz total do anjo. Pode ser a Luana, se a mesa de luz for simples.'],
+  ['Cuidador(a) das crianças', 'a definir', 'Fica com as 5 crianças atrás do fundo preto, leva cada uma para a posição e dá o sinal do "Glória a Deus nas alturas".'],
+  ['Telão (opcional)', 'a definir', 'Projeta a letra de Nasceu o Redentor para a igreja cantar junto.'],
+];
+
+const LETRAS = [
+  { t: 'Noite de Paz / Jesus, Te Amamos', a: 'Paulo César Baruk (versão IBAB)', b: 'Bloco 1 · Crianças + equipe de louvor', s: [
+    'Noite de paz! Noite de amor!\nDormem todos em redor\nEm Belém Jesus nasceu\nRei da paz da terra e céu\nNosso Salvador\nÉ Jesus Senhor',
+    'Glória a Deus! Glória a Deus!\nCantam anjos lá nos céus\nBoas novas de perdão\nGraça excelsa, salvação\nProva deste amor\nDá o Redentor',
+    'Nosso afeto e devoção\nRendemos aos Teus pés, ó Jesus  (3x)',
+    'Jesus, Te amamos\nComo Te amamos\nTe adoramos\nDe coração  (4x)'] },
+  { t: 'Gênesis', a: 'Projeto Sola', b: 'Bloco 2 · Equipe de louvor', s: [
+    'Trago boas notícias\nDe paz e alegria\nVos nasceu o Salvador\nQue é Cristo, o Senhor',
+    'Toda Sua majestade\nA manjedoura acolheu\nPara reescrever a nossa história\nO menino Deus',
+    'Paz na Terra entre os homens\nA quem Ele quer bem  (2x)',
+    'Numa noite escura\nVeio ao mundo a luz dos homens\nA esperança e âncora da alma\nQue a estrela anunciou',
+    'O Messias prometido\nProfeta, Rei de justiça\nSacerdote para sempre\nJesus Cristo, o Senhor',
+    'Paz na Terra entre os homens\nA quem Ele quer bem  (4x)'] },
+  { t: 'Medley Natal', a: 'Paulo César Baruk', b: 'Bloco 3 · Equipe de louvor (crianças no "Glória")', s: [
+    'Surgem anjos proclamando paz na Terra e a Deus louvor\nVão Seus hinos ecoando nas montanhas ao redor\nVão-se alegres os pastores ver o Infante celestial\nE acrescentam Seus louvores ao louvor angelical',
+    'Glória a Deus nas alturas',
+    'Povos, tribos, celebrai-o, glória a Deus também dizei\nDe joelhos adorai-o, Ele é Cristo, grande Rei',
+    'Glória a Deus nas alturas  (2x)\nE Ele reinará para sempre  (2x)',
+    'Reina em mim com Teu poder\nSobre a escuridão, sobre os sonhos meus\nTu és o Senhor de tudo o que sou\nVem reinar em mim, Senhor  (2x)',
+    'Glória a Deus nas alturas  (4x)',
+    'E então minh\'alma canta a Ti, Senhor\nGrandioso és Tu\nGrandioso és Tu  (2x)'] },
+  { t: 'Nasceu o Redentor', a: 'Cantor Cristão nº 28', b: 'Bloco 4 · Toda a igreja', s: [
+    'Alerta, ó Terra, entoa o canto que ressoa\nO mundo pecador tem grande sorte e boa\nA nova se vos dá e quão alegre soa\nNasceu o Redentor',
+    'Refrão:\nNasceu o Redentor, nasceu o Redentor\nO eterno Pai do céu Seu Filho ao mundo deu\nAlerta, ó Terra, entoa a nova, alegre e boa\nNasceu o Redentor',
+    'A noite já passou, a aurora já raiou\nO negro e denso véu de todo se rasgou\nDos montes através o brado ressoou\nNasceu o Redentor',
+    'Nasceu o Rei da paz, num berço humilde jaz\nNas asas desse amor, conforto a todos traz\nDizei em alta voz que Cristo satisfaz\nNasceu o Redentor',
+    'Ó gozo divinal, amor celestial\nQuem pode te sondar ou ter um outro igual?\nPosso eu, da morte réu, gozar ventura tal?\nNasceu o Redentor',
+    'Ó povos, exultai, nações, ó jubilai\nE eis finda toda dor, jamais se dá um ai\nA virgem deu à luz, a Deus glorificai\nNasceu o Redentor',
+    '(Refrão depois de cada estrofe)'] },
+];
+
+module.exports = { NAR, PEOPLE, ORDER, PARTS, EV, CREW, ALL, LETRAS };
