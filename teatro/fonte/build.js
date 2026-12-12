@@ -132,7 +132,7 @@ const peca = sub => `<section class="page">${top(sub)}<h2 class="big">A peça co
 // ---------- narração ----------
 const TIT = { 1: 'Abertura', 2: 'A Criação', 3: 'A queda', 4: 'A promessa', 5: 'Os profetas e Nazaré', 6: 'O sonho de José', 7: 'A viagem a Belém', 8: 'Não há lugar', 9: 'O nascimento', 10: 'Os pastores no campo', 11: 'Os pastores em Belém', 12: 'Da manjedoura à cruz' };
 const DUR = { 1: 20, 2: 35, 3: 25, 4: 25, 5: 35, 6: 20, 7: 25, 8: 15, 9: 35, 10: 25, 11: 25, 12: 45 };
-const CUE = { 1: 'Igreja em silêncio, palco escuro.', 2: 'A luz sobe e Adão e Eva entram.', 3: 'Eva: "E Ele fez tudo isso… para nós."', 4: 'Adão: "O que foi que nós fizemos?"', 5: 'Blackout depois de Eva: "Um Redentor… Ele vai vir."', 6: 'José se deita para dormir.', 7: 'José: "Maria… eu acredito. Vamos juntos."', 8: 'José: "Muito obrigado. Deus te abençoe."', 9: 'Luz acende na manjedoura (depois de 3 segundos de silêncio).', 10: 'Pastores sentados em volta da fogueira.', 11: 'Maria: "Ele é. A promessa se cumpriu."', 12: 'Fim do Medley, elenco em volta da manjedoura.' };
+const CUE = { 1: 'Igreja em silêncio, palco escuro.', 2: 'A luz sobe devagar e Adão (Naldo) e Eva (Rute) entram pelo fundo.', 3: 'Eva: "E Ele fez tudo isso… para nós."', 4: 'Adão: "O que foi que nós fizemos?"', 5: 'Blackout depois de Eva: "Um Redentor… Ele vai vir."', 6: 'José (Naldo) se deita num canto, como quem dorme.', 7: 'Maria (Lúcia) e José saem de mãos dadas pela lateral.', 8: 'José: "Muito obrigado. Deus te abençoe."', 9: 'Luz acende na manjedoura (depois de 3 segundos de silêncio).', 10: 'Luz baixa nos pastores sentados em volta da fogueira (depois de Noite de Paz).', 11: 'Maria: "Ele é. A promessa se cumpriu."', 12: 'Fim do Medley, elenco em volta da manjedoura.' };
 const narrBlocks = Object.keys(NAR).map(n => `<div class="t"><div class="hd"><span class="num">${String(n).padStart(2, '0')}</span><div><div class="tt">${TIT[n]}</div><div class="du">≈ ${DUR[n]} segundos · arquivo: ${String(n).padStart(2, '0')}-narracao.mp3</div></div></div><div class="cue"><b>Toca quando:</b> ${esc(CUE[n])}</div>${NAR[n].map(l => `<p>${pz(l)}</p>`).join('')}</div>`).join('');
 const narr = sub => `<section class="page narr">${top(sub)}<h2 class="big">A história narrada</h2>
 <div class="box" style="margin-bottom:14px"><h4>PARA QUEM VAI GRAVAR</h4>Voz calma e acolhedora, mais devagar do que parece natural. <span class="pausa">[pausa]</span> = uns 2 segundos; <span class="pausa">[pausa longa]</span> = uns 4 segundos. Grave cada faixa num arquivo separado. Total: cerca de 5 min 30 s.</div>${narrBlocks}</section>`;
@@ -208,6 +208,49 @@ const elencoHTML = `<div class="head"><img src="${LOGO}"><div><h1>Cantata de Nat
 <div class="leg"><b>NOME (quem faz):</b> fala · <i>itálico com barra</i> = o que acontece em cena · fundo cinza = narração gravada · caixa = louvor. Marque as suas falas com marca-texto.</div>
 <div class="cols">${ebody}</div>`;
 
+// ---------- narração em sequência, com os momentos de entrada ----------
+const firstSentence = t => { const m = t.match(/^.*?[.!?…](\s|$)/); return (m ? m[0] : t).trim(); };
+const evText = e => e.n ? `Fim da Narração ${String(e.n).padStart(2, '0')}` : e.f ? `${e.c.replace(/ \(.*\)$/, '')} (${e.f.map(pname).join(', ')}): "${e.t}"` : e.a ? firstSentence(e.a) : e.m ? `Fim do louvor ${e.m}` : '';
+let seq = '', k = 0, blocoAtual = '';
+EV.forEach((e, i) => {
+  if (e.h) { blocoAtual = e.h; seq += `<div class="sb">${esc(e.h)}</div>`; return; }
+  if (!e.n && !e.m) return;
+  k++;
+  // o que acontece logo antes (a deixa)
+  let j = i - 1; while (j >= 0 && (EV[j].h || EV[j].s)) j--;
+  const antes = e.n ? CUE[e.n] : (j >= 0 ? evText(EV[j]) : 'Igreja em silêncio, palco escuro.');
+  // o que acontece logo depois
+  let q = i + 1; while (q < EV.length && (EV[q].h || EV[q].s)) q++;
+  const depois = q < EV.length ? (EV[q].n ? `Narração ${String(EV[q].n).padStart(2, '0')}` : EV[q].m ? `Louvor ${EV[q].m}` : evText(EV[q])) : 'Fim da peça.';
+  if (e.n) seq += `<div class="it"><div class="hd"><span class="num">${k}</span><span class="ti">🔊 NARRAÇÃO ${String(e.n).padStart(2, '0')}</span><span class="ar">arquivo ${String(e.n).padStart(2, '0')}-narracao.mp3</span></div>
+    <div class="cue in"><b>ENTRA QUANDO:</b> ${esc(antes)}</div>
+    <div class="txt">${NAR[e.n].map(l => esc(l).replace(/\[(pausa[^\]]*)\]/g, '<span class="pa">[$1]</span>')).join(' ')}</div>
+    <div class="cue out"><b>DEPOIS:</b> ${esc(depois)}</div></div>`;
+  else seq += `<div class="it mu"><div class="hd"><span class="num">${k}</span><span class="ti">🎵 LOUVOR: ${esc(e.m)}</span></div>
+    <div class="cue in"><b>ENTRA QUANDO:</b> ${esc(antes)}</div><div class="cue"><b>QUEM CANTA:</b> ${esc(e.q)}</div>
+    <div class="cue out"><b>DEPOIS:</b> ${esc(depois)}</div></div>`;
+});
+const SCSS = `
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto+Slab:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,Arial,sans-serif;color:#111;font-size:9.5pt;line-height:1.35}
+.head{display:flex;align-items:center;gap:14px;border-bottom:1.5px solid #111;padding-bottom:6px;margin-bottom:8px}
+.head img{height:40px;filter:grayscale(1)}.head h1{font-family:'Roboto Slab';font-size:17pt;line-height:1}.head p{font-size:8.5pt;color:#333;margin-top:2px}
+.leg{font-size:8pt;color:#333;border:1px solid #999;border-radius:5px;padding:4px 8px;margin-bottom:8px}
+.sb{font-family:'Roboto Slab';font-weight:800;font-size:11pt;border-top:1.5px solid #111;border-bottom:1.5px solid #111;padding:2px 0;margin:10px 0 6px;text-align:center;break-after:avoid}
+.it{border:1px solid #bbb;border-radius:6px;padding:6px 9px;margin-bottom:6px;break-inside:avoid}
+.it.mu{border:1.5px dashed #555;background:#f6f6f6}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-weight:800;font-size:9pt}
+.ti{font-weight:800;font-size:10pt;letter-spacing:.5px}.ar{margin-left:auto;font-size:7.5pt;color:#666}
+.cue{font-size:8.6pt;color:#222;margin:2px 0}.cue b{font-size:7.6pt;letter-spacing:1px}
+.cue.in{background:#ececec;border-radius:4px;padding:2px 6px}.cue.out{color:#444}
+.txt{font-family:Georgia,serif;font-size:11pt;line-height:1.4;margin:4px 0;font-style:italic}
+.pa{font-family:Montserrat;font-style:normal;font-size:7.5pt;font-weight:700;color:#555}
+`;
+const seqHTML = `<div class="head"><img src="${LOGO}"><div><h1>Narração em sequência</h1><p>Cantata de Natal · Do Princípio à Manjedoura · para quem narra e para quem cuida do som</p></div></div>
+<div class="leg"><b>ENTRA QUANDO</b> = a deixa: o que acontece logo antes, avisando que é a hora de tocar (ou ler) · <b>DEPOIS</b> = o que vem em seguida · <span class="pa">[pausa]</span> ≈ 2 s · <span class="pa">[pausa longa]</span> ≈ 4 s · 12 narrações e 4 louvores, na ordem (16 itens).</div>${seq}`;
+
 const DOCS = {
   'Cantata-de-Natal-peca-e-historia.pdf': cover('A peça completa e a história narrada') + divider('1', 'A peça completa', 'A história do começo ao fim, com a cena de cada pessoa, as falas e as indicações de som e luz.') + peca('A peça completa') + divider('2', 'A história narrada', 'As 12 narrações gravadas, na ordem, com o momento em que cada uma toca.') + narr('A história narrada'),
   'Roteiro-completo-do-diretor.pdf': cover('Roteiro completo do diretor') + estrutura('Roteiro do diretor') + mapa('Roteiro do diretor') + peca('Roteiro do diretor') + somMat('Roteiro do diretor'),
@@ -225,6 +268,7 @@ const footer = '<div style="font-size:8px;color:#888;width:100%;text-align:cente
   };
   for (const [name, html] of Object.entries(DOCS)) { await render(html, path.join(OUT, name)); console.log('ok', name); }
   await render(elencoHTML, path.join(OUT, 'Peca-completa-para-o-elenco.pdf'), ECSS); console.log('ok elenco');
+  await render(seqHTML, path.join(OUT, 'Narracao-em-sequencia.pdf'), SCSS); console.log('ok sequencia');
   // fichas individuais
   const FD = path.join(OUT, 'fichas'); fs.mkdirSync(FD, { recursive: true });
   for (const [n, html, i] of fichaList) { if (n === 'Criancas' && i > 1) continue; await render(html, path.join(FD, `Ficha-${n}.pdf`)); }
