@@ -170,7 +170,7 @@ const sumario = `<section class="page">${top('Sumário')}<h2 class="big">O que t
 const ECSS = `
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto+Slab:wght@700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:9.6pt;line-height:1.32}
+body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:9pt;line-height:1.26}
 .head{display:flex;align-items:center;gap:14px;border-bottom:1.5px solid #111;padding-bottom:6px;margin-bottom:6px}
 .head img{height:40px;filter:grayscale(1)}
 .head h1{font-family:'Roboto Slab';font-size:17pt;line-height:1}
@@ -179,19 +179,19 @@ body{font-family:Georgia,'Times New Roman',serif;color:#111;font-size:9.6pt;line
 .cast span b{font-weight:800}
 .leg{font-family:Montserrat;font-size:7.3pt;color:#333;border:1px solid #999;border-radius:5px;padding:3px 8px;margin-bottom:6px}
 .cols{column-count:2;column-gap:16px;column-rule:1px solid #ccc}
-.blk{font-family:'Roboto Slab';font-size:10.5pt;font-weight:800;border-top:1.5px solid #111;border-bottom:1.5px solid #111;padding:2px 0;margin:8px 0 3px;text-align:center;break-after:avoid}
-.sub{font-family:Montserrat;font-weight:800;font-size:8.6pt;margin:7px 0 2px;break-after:avoid;text-transform:uppercase;letter-spacing:.5px}
-.ac{font-style:italic;color:#333;margin:3px 0;padding-left:7px;border-left:2px solid #999;font-size:8.8pt}
-.nar{margin:3px 0;padding:3px 7px;background:#efefef;border-radius:3px}
+.blk{font-family:'Roboto Slab';font-size:10pt;font-weight:800;border-top:1.5px solid #111;border-bottom:1.5px solid #111;padding:1px 0;margin:6px 0 2px;text-align:center;break-after:avoid}
+.sub{font-family:Montserrat;font-weight:800;font-size:8.3pt;margin:5px 0 1px;break-after:avoid;text-transform:uppercase;letter-spacing:.5px}
+.ac{font-style:italic;color:#333;margin:2px 0;padding-left:6px;border-left:2px solid #999;font-size:8.3pt}
+.nar{margin:2px 0;padding:2px 6px;background:#efefef;border-radius:3px}
 .nar b{font-family:Montserrat;font-size:7pt;letter-spacing:1px;display:block}
 .nar p{font-style:italic;display:inline}
 .pa{font-family:Montserrat;font-size:6.8pt;font-weight:700;color:#555}
-.fl{margin:3px 0;break-inside:avoid}
+.fl{margin:2px 0;break-inside:avoid}
 .fl .c{font-family:Montserrat;font-weight:800;font-size:8.4pt}
 .fl .c small{font-weight:600;font-size:7.4pt;color:#555}
-.fl .d{font-style:italic;color:#444;font-size:8.6pt}
-.fl .t{font-size:10pt}
-.mu{margin:4px 0;padding:3px 7px;border:1.2px solid #111;border-radius:4px;break-inside:avoid;font-size:8.6pt}
+.fl .d{font-style:italic;color:#444;font-size:8.2pt}
+.fl .t{font-size:9.5pt}
+.mu{margin:3px 0;padding:2px 6px;border:1.2px solid #111;border-radius:4px;break-inside:avoid;font-size:8.6pt}
 .mu b{font-family:Montserrat;font-size:8pt;letter-spacing:.5px}
 `;
 let ebody = '';
@@ -221,7 +221,7 @@ const footer = '<div style="font-size:8px;color:#888;width:100%;text-align:cente
   const render = async (html, out, css = CSS) => {
     const f = path.join(TMP, 'doc.html'); fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`);
     await p.goto('file://' + f); await p.waitForTimeout(1200);
-    await p.pdf({ path: out, format: 'A4', printBackground: true, margin: css === CSS ? { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' } : { top: '9mm', bottom: '11mm', left: '10mm', right: '10mm' }, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer });
+    await p.pdf({ path: out, format: 'A4', printBackground: true, margin: css === CSS ? { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' } : { top: '8mm', bottom: '10mm', left: '9mm', right: '9mm' }, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer });
   };
   for (const [name, html] of Object.entries(DOCS)) { await render(html, path.join(OUT, name)); console.log('ok', name); }
   await render(elencoHTML, path.join(OUT, 'Peca-completa-para-o-elenco.pdf'), ECSS); console.log('ok elenco');
