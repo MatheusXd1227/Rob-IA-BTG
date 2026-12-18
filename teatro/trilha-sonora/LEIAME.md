@@ -23,6 +23,25 @@ São 6 músicas instrumentais, de cerca de 1 minuto cada, para tocar **baixinho*
 
 A **Narração 11** (pastores contam o que viram) entra **sem trilha**, porque logo em seguida vem o Medley.
 
+## Efeitos especiais (pasta `efeitos/`)
+
+São sons curtos, de **1 vez só, sem repetir**. Tocam **por cima** da trilha, que pode baixar um pouco nesse momento. A exceção é a fogueira, que fica em loop.
+
+| Efeito | Quando disparar (deixa) | Duração |
+|---|---|---|
+| **01 · Haja luz** | 1a: quando a luz começa a subir sobre o palco vazio (ou quando a narração diz "Haja luz") | 8 s |
+| **02 · Serpente e queda** | 1a: quando Eva pega a maçã e a luz cai | 6 s |
+| **03 · Aparição de Gabriel** | 1b: quando Gabriel (Douglas) entra por trás de Maria, um pouco antes de "Alegra-te, Maria!" | 7 s |
+| **04 · Sonho de José: o anjo aparece** | 1c: quando José já está deitado e o anjo (Douglas) volta. O som cresce e o coral entra quando o anjo para ao lado de José | 11 s |
+| **05 · Sonho de José: o anjo sai** | 1c: quando o anjo sai e José acorda | 3 s |
+| **06 · Batidas na porta** | 1d: quando José bate na "porta" do hospedeiro (Haroldo) | 2 s |
+| **09 · Nascimento** | 1e: depois dos 3 s de silêncio, quando acende o foco quente na manjedoura | 8 s |
+| **07 · Fogueira (ambiente)** | Bloco 2: em loop, bem baixinho, desde a luz sobre os pastores até o "Não tenham medo!" | 60 s, em loop |
+| **08 · Anjo aos pastores: luz total** | Bloco 2: no "DE REPENTE, luz total!", junto com a luz. Corte seco na fogueira e na trilha 5 | 8 s |
+| **10 · Ressurreição** | Bloco 4, na Narração 12, logo depois de "E, ao terceiro dia, ressuscitou." | 8 s |
+
+Dica: deixe cada efeito numa tecla ou botão separado do programa de som (por exemplo, numa lista de reprodução com "parar depois de cada faixa"), para a Luana só precisar apertar na deixa.
+
 ## Origem das faixas
 
 - As faixas **1 e 5** foram geradas com IA de música (ElevenLabs) e são orquestrais.
