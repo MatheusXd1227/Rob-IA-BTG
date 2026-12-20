@@ -42,8 +42,9 @@ def build(name, total, voices=(), bed=None, effects=(), fogo=False):
         if ss: ins.extend(['-ss', str(ss)])
         ins.extend(['-i', path]); i = len(chains); chains.append(f'[{i}]{chain}[s{i}]')
     if bed:
-        k, off = bed
-        add(T[k], f"asetpts=N/SR/TB,atrim={off}:{off + total},asetpts=N/SR/TB,volume='{expr}':eval=frame,afade=t=in:d=1.5", loop=True)
+        k, off = bed[0], bed[1]; dl = int(1000 * (bed[2] if len(bed) > 2 else 0))
+        add(T[k], f"asetpts=N/SR/TB,atrim={off}:{off + total},asetpts=N/SR/TB,volume='{expr}':eval=frame,afade=t=in:d=1.5"
+                  + (f",adelay={dl}|{dl}" if dl else ''), loop=True)
     if fogo:
         add(E['fogo'], f"asetpts=N/SR/TB,atrim=0:{total},asetpts=N/SR/TB,volume=0.45,afade=t=in:d=2", loop=True)
     for n, at in voices:

@@ -45,6 +45,11 @@ li .o{font-size:14px;color:var(--mute)}
 li.done button{opacity:.45}
 li.cur button{border-color:var(--glow);background:#22362b}
 li.cur .n{color:var(--glow)}
+.ler{margin-top:18px;padding-top:14px;border-top:2px solid var(--glow)}
+.ler .lab{color:var(--glow)}
+#lertxt p{font-size:clamp(20px,2.6vw,26px);line-height:1.45;margin:0 0 10px;max-width:60ch}
+#lertxt .nn{font-size:14px;color:var(--mute);font-weight:700;margin:10px 0 4px}
+#lertxt .pz{color:var(--glow);font-size:.75em;font-style:italic}
 .warn{font-size:14px;color:#ffc9a8;margin:10px 0 0}
 @media(prefers-reduced-motion:reduce){#go{transition:none}}
 </style>
@@ -65,6 +70,10 @@ li.cur .n{color:var(--glow)}
         <button id="back" type="button">◀ Voltar deixa</button>
         <button id="skip" type="button">Pular ▶</button>
         <button id="stop" type="button">■ Parar tudo</button>
+      </div>
+      <div class="ler" id="ler" hidden>
+        <p class="lab" id="lerlab">LEIA AGORA</p>
+        <div id="lertxt"></div>
       </div>
     </div>
 
@@ -88,7 +97,7 @@ const DEIXAS = __DEIXAS__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
-let pos = 0, master = 1, playing = [], lastMain = null;
+let pos = 0, master = 1, playing = [], lastMain = null, readD = null;
 const cache = {};
 // pré-carrega todos os áudios
 for (const d of DEIXAS) if (d.file) { const a = new Audio(d.file); a.preload = 'auto'; cache[d.file] = a;
@@ -103,6 +112,7 @@ function stopAll(ms) { for (const p of playing) fade(p.a, ms); playing = []; las
 
 function fire() {
   const d = DEIXAS[pos]; if (!d) return;
+  readD = d.ler && !d.antes ? d : (d.stop ? null : (readD && readD.antes ? null : readD));
   if (d.stop) stopAll(d.fade * 1000);
   if (d.file) {
     const a = cache[d.file].cloneNode(); a.volume = master;
@@ -123,6 +133,11 @@ function tick() {
   else { $('cb').style.width = '0'; $('cc').textContent = '0:00'; $('cd').textContent = '0:00'; if (!playing.length && nowP) showNow(null); }
   requestAnimationFrame(tick);
 }
+function showRead(d, label) {
+  if (!d || !d.ler) { $('ler').hidden = true; return; }
+  $('ler').hidden = false; $('lerlab').textContent = label;
+  $('lertxt').innerHTML = d.ler.map(([n, ps]) => `<div class="nn">Narração ${n}</div>` + ps.map(t => '<p>' + esc(t).replace(/\[(pausa[^\]]*)\]/g, '<span class="pz">($1)</span>') + '</p>').join('')).join('');
+}
 function render() {
   const d = DEIXAS[Math.min(pos, DEIXAS.length - 1)];
   const end = pos >= DEIXAS.length;
@@ -131,6 +146,8 @@ function render() {
   $('no').textContent = end ? '' : d.oque;
   $('ntag').hidden = end || d.stop;
   $('go').firstChild.textContent = end ? 'FIM ' : (d.file ? 'TOCAR ' : 'PARAR / LOUVOR ');
+  const nx = DEIXAS[pos];
+  if (nx && nx.antes) showRead(nx, 'LEIA AGORA E DEPOIS APERTE'); else showRead(readD, 'LEIA AGORA');
   $('list').innerHTML = DEIXAS.map((x, i) => `<li class="${i < pos ? 'done' : ''} ${i === pos ? 'cur' : ''}"><button type="button" data-i="${i}"><span class="n">${x.n}</span><span><span class="d">${esc(x.deixa)}</span><br><span class="o">${esc(x.oque)}</span></span></button></li>`).join('');
 }
 $('list').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { pos = +b.dataset.i; render(); } });

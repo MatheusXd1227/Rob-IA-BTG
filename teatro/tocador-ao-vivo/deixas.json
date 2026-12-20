@@ -1,0 +1,324 @@
+[
+ {
+  "deixa": "Igreja em silêncio, palco escuro. Começar a peça.",
+  "oque": "Trilha 1 começa. Espere 3 s e leia a Narração 01.",
+  "file": "audio/01-trilha-criacao.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    1,
+    [
+     "Toda história tem um começo.",
+     "Mas a história que vamos contar hoje não começa numa estrebaria em Belém.",
+     "Ela começa muito antes… [pausa]",
+     "Ela começa no princípio."
+    ]
+   ]
+  ],
+  "n": 1
+ },
+ {
+  "deixa": "Você terminou a Narração 01 (\"…no princípio.\")",
+  "oque": "EFEITO \"Haja luz\": a luz sobe e Adão e Eva entram. Depois, leia a Narração 02.",
+  "file": "audio/02-efeito-haja-luz.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    2,
+    [
+     "No princípio, Deus criou os céus e a terra.",
+     "Ele disse: \"Haja luz\". E houve luz. [pausa]",
+     "Separou as águas, fez surgir a terra seca, encheu o mundo de plantas, de flores e de vida.",
+     "E, por último, formou o homem e a mulher, à sua própria imagem.",
+     "Deus olhou para tudo o que tinha feito… e viu que era muito bom."
+    ]
+   ]
+  ],
+  "n": 2
+ },
+ {
+  "deixa": "Eva: \"E Ele fez tudo isso… para nós.\"",
+  "oque": "Trilha 2 (triste). Leia a Narração 03.",
+  "file": "audio/03-trilha-queda.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    3,
+    [
+     "Mas a serpente sussurrou uma mentira: \"Vocês serão como Deus\".",
+     "E o homem e a mulher escolheram o próprio caminho. [pausa]",
+     "O pecado entrou no mundo… e, com ele, a dor, a morte e a separação de Deus."
+    ]
+   ]
+  ],
+  "n": 3
+ },
+ {
+  "deixa": "Você terminou a Narração 03 (\"…separação de Deus.\")",
+  "oque": "EFEITO \"Serpente\": Eva pega a maçã e a luz cai.",
+  "file": "audio/04-efeito-serpente.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": null,
+  "n": 4
+ },
+ {
+  "deixa": "Adão: \"O que foi que nós fizemos?\"",
+  "oque": "A trilha vira para a esperança. Leia a Narração 04.",
+  "file": "audio/05-trilha-promessa.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    4,
+    [
+     "Mas, mesmo ali, no dia mais triste da história, Deus não desistiu de nós.",
+     "Ele fez uma promessa: da descendência da mulher viria Alguém que esmagaria a cabeça da serpente. [pausa]",
+     "Viria um Redentor."
+    ]
+   ]
+  ],
+  "n": 5
+ },
+ {
+  "deixa": "Eva: \"Um Redentor… Ele vai vir.\" → BLACKOUT (troca)",
+  "oque": "Trilha 3. Leia a Narração 05 durante a troca. A trilha segue no anúncio e no sonho de José.",
+  "file": "audio/06-trilha-anuncio-e-sonho.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    5,
+    [
+     "Passaram-se gerações. Reis subiram e caíram.",
+     "Mas os profetas mantinham a promessa viva.",
+     "Isaías anunciou: \"Eis que a virgem conceberá e dará à luz um filho, e o chamará Emanuel: Deus conosco\".",
+     "Miqueias apontou o lugar: \"E tu, Belém… de ti sairá aquele que governará o meu povo\". [pausa]",
+     "Até que, numa pequena cidade chamada Nazaré, Deus enviou o anjo Gabriel…"
+    ]
+   ]
+  ],
+  "n": 6
+ },
+ {
+  "deixa": "Gabriel (Douglas) entra por trás de Maria",
+  "oque": "EFEITO: aparição de Gabriel.",
+  "file": "audio/07-efeito-gabriel.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": null,
+  "n": 7
+ },
+ {
+  "deixa": "Maria: \"…conforme a tua palavra.\" José se deita. LEIA a Narração 06 e aperte ao terminar.",
+  "oque": "Ao apertar: EFEITO do sonho, e o anjo volta.",
+  "file": "audio/08-efeito-sonho.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": true,
+  "ler": [
+   [
+    6,
+    [
+     "José, o noivo de Maria, era um homem justo.",
+     "Quando soube que ela estava grávida, não entendeu. E pensou em deixá-la em segredo.",
+     "Mas, naquela noite, um anjo do Senhor lhe apareceu em sonho."
+    ]
+   ]
+  ],
+  "n": 8
+ },
+ {
+  "deixa": "Anjo: \"…vem do Espírito Santo.\" (o anjo sai)",
+  "oque": "EFEITO: o anjo sai e José acorda.",
+  "file": "audio/09-efeito-anjo-sai.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": null,
+  "n": 9
+ },
+ {
+  "deixa": "José e Maria saem juntos pela lateral",
+  "oque": "Trilha 4 (viagem). Leia a Narração 07. A trilha segue na cena da hospedaria.",
+  "file": "audio/10-trilha-viagem.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    7,
+    [
+     "Naqueles dias, o imperador César Augusto mandou que todos fossem registrados, cada um na sua própria cidade.",
+     "José era da família de Davi. Por isso, precisou ir de Nazaré até Belém, junto com Maria, que já estava para dar à luz. [pausa]",
+     "Foram dias de caminhada."
+    ]
+   ]
+  ],
+  "n": 10
+ },
+ {
+  "deixa": "Os viajantes saem e José vai bater na porta",
+  "oque": "EFEITO: batidas na porta.",
+  "file": "audio/11-efeito-porta.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": null,
+  "n": 11
+ },
+ {
+  "deixa": "José: \"Muito obrigado. Deus te abençoe.\"",
+  "oque": "A trilha some. Leia a Narração 08 no silêncio.",
+  "file": null,
+  "stop": true,
+  "fade": 3.0,
+  "antes": false,
+  "ler": [
+   [
+    8,
+    [
+     "Não havia lugar para eles na hospedaria. [pausa]",
+     "O Rei dos reis não encontrou um palácio, nem um berço de ouro.",
+     "Encontrou uma manjedoura."
+    ]
+   ]
+  ],
+  "n": 12
+ },
+ {
+  "deixa": "BLACKOUT (troca das Marias). Aperte assim que apagar.",
+  "oque": "O áudio começa com 3 s de silêncio, depois o efeito do nascimento (acende o foco) e a Trilha 5. Leia a Narração 09 quando a música entrar.",
+  "file": "audio/12-nascimento.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    9,
+    [
+     "E foi ali, numa noite comum, numa cidade pequena, que aconteceu o maior milagre da história.",
+     "Maria deu à luz o seu primeiro filho. Envolveu-o em panos e o deitou numa manjedoura. [pausa]",
+     "A promessa feita lá no Éden… estava ali.",
+     "O Verbo se fez carne e habitou entre nós. [pausa]",
+     "Deus estava ali… dormindo numa manjedoura."
+    ]
+   ]
+  ],
+  "n": 13
+ },
+ {
+  "deixa": "Maria deita o bebê e a luz abre sobre as crianças",
+  "oque": "PARAR: a trilha some. Equipe de louvor: NOITE DE PAZ / JESUS, TE AMAMOS.",
+  "file": null,
+  "stop": true,
+  "fade": 3.0,
+  "antes": false,
+  "ler": null,
+  "n": 14
+ },
+ {
+  "deixa": "Fim de \"Jesus, Te Amamos\" (pastores em volta da fogueira)",
+  "oque": "Fogueira + Trilha 5. Leia a Narração 10. Fogueira e trilha seguem na conversa dos pastores.",
+  "file": "audio/13-pastores.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    10,
+    [
+     "Naquela mesma noite, nos campos perto de Belém, havia pastores cuidando dos seus rebanhos.",
+     "Gente simples, que trabalhava enquanto a cidade dormia.",
+     "Gente que ninguém notava. [pausa]",
+     "Mas foi para eles que Deus mandou contar a notícia primeiro."
+    ]
+   ]
+  ],
+  "n": 15
+ },
+ {
+  "deixa": "Pastor 1: \"…Ninguém nem olha pra gente…\"",
+  "oque": "CORTE SECO + EFEITO LUZ TOTAL. Depois: \"Não tenham medo!\" e a equipe canta GÊNESIS.",
+  "file": "audio/14-luz-total.mp3",
+  "stop": true,
+  "fade": 0.3,
+  "antes": false,
+  "ler": null,
+  "n": 16
+ },
+ {
+  "deixa": "Maria: \"Ele é. A promessa se cumpriu.\"",
+  "oque": "Sem som: este toque só mostra a Narração 11 para você ler. Depois a equipe canta o MEDLEY NATAL.",
+  "file": null,
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    11,
+    [
+     "Os pastores contaram tudo o que o anjo tinha dito sobre aquele menino.",
+     "E Maria guardava todas essas coisas, meditando no seu coração. [pausa]",
+     "Depois, os pastores voltaram para os campos, glorificando e louvando a Deus por tudo o que tinham ouvido e visto."
+    ]
+   ]
+  ],
+  "n": 17
+ },
+ {
+  "deixa": "Fim do Medley Natal: elenco em semicírculo, luz baixa",
+  "oque": "Trilha 6. Leia a Narração 12.",
+  "file": "audio/15-trilha-cruz.mp3",
+  "stop": true,
+  "fade": 2.5,
+  "antes": false,
+  "ler": [
+   [
+    12,
+    [
+     "A história que começou no princípio não terminou em Belém.",
+     "Aquele menino cresceu. Curou, ensinou, perdoou, amou…",
+     "E foi até a cruz, para pagar o preço do nosso pecado.",
+     "E, ao terceiro dia, ressuscitou. [pausa]",
+     "A promessa feita no Éden se cumpriu por completo. [pausa longa]",
+     "Naquela noite, em Belém, não havia lugar para Ele.",
+     "E hoje? [pausa]",
+     "Há lugar para Ele no seu coração? [pausa]",
+     "Alerta, ó terra! Nasceu o Redentor!"
+    ]
+   ]
+  ],
+  "n": 18
+ },
+ {
+  "deixa": "Você leu \"E, ao terceiro dia, ressuscitou.\"",
+  "oque": "EFEITO da ressurreição. Continue lendo a Narração 12 por cima.",
+  "file": "audio/16-efeito-ressurreicao.mp3",
+  "stop": false,
+  "fade": 2.5,
+  "antes": false,
+  "ler": null,
+  "n": 19
+ },
+ {
+  "deixa": "Você terminou: \"Alerta, ó terra! Nasceu o Redentor!\"",
+  "oque": "PARAR: a trilha some. Toda a igreja canta NASCEU O REDENTOR.",
+  "file": null,
+  "stop": true,
+  "fade": 3.0,
+  "antes": false,
+  "ler": null,
+  "n": 20
+ }
+]
